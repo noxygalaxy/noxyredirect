@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>@noxygalaxy | Redirect...</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+      * {
+          margin: 0;
+          padding: 0;
+          box-sizing: border-box;
+      }
+      
+      body {
+          font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+          min-height: 100vh;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+          color: #fff;
+          padding: 20px;
+      }
+      
+      .card {
+          background: rgba(255, 255, 255, 0.05);
+          backdrop-filter: blur(10px);
+          border-radius: 20px;
+          padding: 2rem;
+          width: 100%;
+          max-width: 400px;
+          box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+          border: 1px solid rgba(255, 255, 255, 0.1);
+          text-align: center;
+      }
+      
+      h1 {
+          font-size: 1.8rem;
+          margin-bottom: 0.5rem;
+          background: linear-gradient(to right, #4f46e5, #9333ea);
+          -webkit-background-clip: text;
+          -webkit-text-fill-color: transparent;
+      }
+      
+      .desc {
+          color: #fff;
+          line-height: 1.6;
+      }
+      
+      .error-text {
+          color: #94a3b8;
+          opacity: 0;
+          transform: translateY(10px);
+          transition: color 0.3s ease, transform 1s ease, opacity 1s ease;;
+          cursor: pointer;
+          padding-top: 1.7rem;
+          padding-bottom: 0.8rem;
+      }
+      
+      .error-text:hover {
+          color: #fff;
+      }
+      
+      .buttons-section {
+          margin-top: 1rem;
+          opacity: 0;
+          transform: translateY(10px);
+          transition: opacity 1s ease, transform 1s ease;
+          display: none;
+      }
+      
+      @media (max-width: 480px) {
+          .card {
+              padding: 1.5rem;
+          }
+      }
+      
+      .button-group {
+          display: grid;
+          grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+          gap: 1rem;
+          justify-content: center;
+      }
+      
+      .btn {
+          flex: 1;
+          padding: 0.8rem 1.5rem;
+          border-radius: 12px;
+          text-decoration: none;
+          font-weight: 600;
+          transition: all 0.3s ease;
+          text-align: center;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          gap: 0.5rem;
+      }
+      
+      .btn i {
+          font-size: 1.1rem;
+      }
+      
+      .redirect {
+          background: #4f46e5;
+          color: white;
+      }
+      
+      .redirect:hover {
+          background: #4338ca;
+          transform: translateY(-2px);
+      }
+   </style>
+</head>
+<body>
+    <div class="card">
+        <div class="profile-section">
+            <h1>Redirecting you >:3</h1>
+            <p class="desc">noxy.netlify.app is now nox.pp.ua!</p>
+            <p class="error-text">You still here?</p>
+            <div class="buttons-section">
+                <div class="button-group">
+                    <a href="https://nox.pp.ua" class="btn redirect">
+                        <i class="fas fa-arrow-up-right-from-square"></i>
+                        Redirect
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script>
+        setTimeout(function() {
+            document.querySelector('.error-text').style.opacity = '1';
+            document.querySelector('.error-text').style.transform = 'translateY(0)';
+            window.open('https://nox.pp.ua');
+        }, 1000);
+
+        document.querySelector('.error-text').addEventListener('click', function() {
+            this.style.opacity = '0';
+            this.style.transform = 'translateY(-10px)';
+            setTimeout(() => {
+                this.style.display = 'none';
+                const buttonsSection = document.querySelector('.buttons-section');
+                buttonsSection.style.display = 'block';
+                setTimeout(() => {
+                    buttonsSection.style.opacity = '1';
+                    buttonsSection.style.transform = 'translateY(0)';
+                }, 50);
+            }, 300);
+        });
+    </script>
+</body>
+</html>
